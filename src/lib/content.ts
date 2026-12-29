@@ -3,14 +3,17 @@
 
 // "Actualités" ajouté le 2026-10-10 avec le CMS Sanity (Lot 3) — géré par
 // SiteHeader/SiteFooter comme les autres entrées, aucun code supplémentaire.
+// "Qui sommes-nous" retiré du menu de navigation le 2026-12-29 (demande
+// explicite de DESH : le contenu est désormais visible directement sur
+// l'accueil via AboutPreview, donc plus besoin d'un lien de menu séparé).
+// La page /a-propos (contenu complet) reste accessible via le lien
+// "En savoir plus sur SOPRINA BUILDING" sur l'accueil — non supprimée.
 export const NAV_LINKS = [
   { href: "/", label: "Accueil" },
-  { href: "/a-propos", label: "Qui sommes-nous" },
   { href: "/domaines", label: "Domaines d'expertise" },
   { href: "/realisations", label: "Réalisations" },
   { href: "/actualites", label: "Actualités" },
   { href: "/secteurs", label: "Secteurs" },
-  { href: "/methode", label: "Notre méthode" },
   { href: "/contact", label: "Contact" },
 ] as const;
 

@@ -1,15 +1,34 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 import { METHOD_STEPS } from "@/lib/content";
 import { METHOD_STEPS_EN } from "@/lib/content.en";
 import { Reveal } from "@/components/motion/reveal";
 
+// "Notre méthode" retiré du menu de navigation le 2026-12-29 (même demande
+// que pour "Qui sommes-nous" : contenu déjà visible sur l'accueil). Mais
+// contrairement à AboutPreview, cet aperçu montre déjà les 5 étapes en
+// entier — seule la page /methode complète (ENGAGEMENTS + WHY_US + photo
+// équipe) restait sans accès une fois le lien de menu retiré. Lien
+// "En savoir plus" ajouté ici pour la garder joignable, même logique que
+// about-preview.tsx -> /a-propos.
 const TEXT = {
-  fr: { title: "Une approche claire, du premier échange à la livraison" },
-  en: { title: "A clear approach, from the first conversation to handover" },
+  fr: {
+    eyebrow: "Notre méthode de travail",
+    title: "Une approche claire, du premier échange à la livraison",
+    link: "En savoir plus sur notre méthode",
+    href: "/methode",
+  },
+  en: {
+    eyebrow: "Our working method",
+    title: "A clear approach, from the first conversation to handover",
+    link: "Learn more about our method",
+    href: "/en/methode",
+  },
 } as const;
 
 export function MethodPreview({ locale = "fr" }: { locale?: "fr" | "en" }) {
@@ -34,10 +53,27 @@ export function MethodPreview({ locale = "fr" }: { locale?: "fr" | "en" }) {
   return (
     <section className="bg-muted py-24">
       <div className="container-sb">
-        <Reveal className="mb-14 max-w-xl">
-          <h2 className="text-3xl font-bold text-sb-navy sm:text-4xl">
-            {t.title}
-          </h2>
+        <Reveal className="mb-14 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+          <div>
+            {/* Eyebrow ajouté le 2026-12-29 (demande DESH) — même style que
+                celui de AboutPreview ("Qui sommes-nous"), pour que la
+                section soit clairement identifiable comme "Notre méthode
+                de travail" sur l'accueil, pas seulement via le titre
+                descriptif. */}
+            <span className="mb-4 inline-block rounded-full bg-sb-gold/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-sb-navy">
+              {t.eyebrow}
+            </span>
+            <h2 className="max-w-xl text-3xl font-bold text-sb-navy sm:text-4xl">
+              {t.title}
+            </h2>
+          </div>
+          <Link
+            href={t.href}
+            className="focus-ring group flex shrink-0 items-center gap-1.5 text-sm font-semibold text-sb-navy hover:text-sb-gold"
+          >
+            {t.link}
+            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
         </Reveal>
 
         <div ref={trackRef}>

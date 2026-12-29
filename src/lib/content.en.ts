@@ -8,14 +8,14 @@
 // CONTACT, SOCIALS et toutes les images restent partagés avec content.ts
 // (non dupliqués ici) : seul le texte change entre les deux langues.
 
+// "About us" removed from the nav menu on 2026-12-29 (see content.ts for
+// the matching FR comment and reasoning).
 export const NAV_LINKS_EN = [
   { href: "/en", label: "Home" },
-  { href: "/en/a-propos", label: "About us" },
   { href: "/en/domaines", label: "Expertise" },
   { href: "/en/realisations", label: "Projects" },
   { href: "/en/actualites", label: "News" },
   { href: "/en/secteurs", label: "Sectors" },
-  { href: "/en/methode", label: "Our method" },
   { href: "/en/contact", label: "Contact" },
 ] as const;
 
