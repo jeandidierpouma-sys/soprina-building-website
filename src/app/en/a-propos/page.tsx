@@ -98,6 +98,31 @@ export default function AProposPageEn() {
         </div>
       </section>
 
+      {/* Real team-on-site photo — added 2026-12-29 (photo supplied
+          directly by DESH, confirmed as belonging to SOPRINA BUILDING). No
+          individual name or identity claimed: generic caption about site
+          follow-up, consistent with the rest of the page (no invented
+          data). */}
+      <section className="bg-white py-24">
+        <div className="container-sb flex flex-col items-center text-center">
+          <span className="mb-4 inline-block rounded-full bg-sb-gold/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-sb-navy">
+            On site
+          </span>
+          <p className="max-w-2xl text-sb-body">
+            Our teams provide rigorous follow-up on every project, from the
+            initial assessment through to handover.
+          </p>
+          <Reveal className="relative mt-10 aspect-[5/3] w-full max-w-2xl overflow-hidden rounded-3xl shadow-xl">
+            <Image
+              src="/images/p21_equipe_terrain.jpg"
+              alt="Site follow-up carried out by the SOPRINA BUILDING team"
+              fill
+              className="object-cover"
+            />
+          </Reveal>
+        </div>
+      </section>
+
       <WhyUs locale="en" />
       <Cta locale="en" />
     </>

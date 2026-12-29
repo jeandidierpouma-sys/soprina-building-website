@@ -191,6 +191,28 @@ export const REALISATIONS_EN = [
     beforeImg: undefined as string | undefined,
     afterImg: undefined as string | undefined,
   },
+  {
+    slug: "chantier-structure-metallique",
+    title: "Site — steel structure",
+    category: "Construction & Civil Engineering",
+    img: "/images/p19_chantier_structure.jpg",
+    gallery: undefined as string[] | undefined,
+    video: undefined as string | undefined,
+    videoUrl: undefined as string | undefined,
+    beforeImg: undefined as string | undefined,
+    afterImg: undefined as string | undefined,
+  },
+  {
+    slug: "chantier-gros-oeuvre",
+    title: "Site — shell & structure",
+    category: "Construction & Civil Engineering",
+    img: "/images/p20_chantier_batiment.jpg",
+    gallery: undefined as string[] | undefined,
+    video: undefined as string | undefined,
+    videoUrl: undefined as string | undefined,
+    beforeImg: undefined as string | undefined,
+    afterImg: undefined as string | undefined,
+  },
 ] as const;
 
 export const SECTORS_EN = [

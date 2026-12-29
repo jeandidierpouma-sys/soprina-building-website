@@ -102,6 +102,31 @@ export default function AProposPage() {
         </div>
       </section>
 
+      {/* Photo réelle de l'équipe sur chantier — ajoutée le 2026-12-29
+          (photo fournie directement par DESH, confirmée comme appartenant
+          à SOPRINA BUILDING). Aucun nom ni identité individuelle affirmée :
+          légende générique sur le suivi de chantier, cohérente avec le
+          reste du contenu de la page (aucune donnée inventée). */}
+      <section className="bg-white py-24">
+        <div className="container-sb flex flex-col items-center text-center">
+          <span className="mb-4 inline-block rounded-full bg-sb-gold/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-sb-navy">
+            Sur le terrain
+          </span>
+          <p className="max-w-2xl text-sb-body">
+            Nos équipes assurent un suivi rigoureux de chaque chantier, de
+            l&apos;analyse initiale jusqu&apos;à la réception des travaux.
+          </p>
+          <Reveal className="relative mt-10 aspect-[5/3] w-full max-w-2xl overflow-hidden rounded-3xl shadow-xl">
+            <Image
+              src="/images/p21_equipe_terrain.jpg"
+              alt="Suivi de chantier assuré par l'équipe SOPRINA BUILDING"
+              fill
+              className="object-cover"
+            />
+          </Reveal>
+        </div>
+      </section>
+
       <WhyUs />
       <Cta />
     </>

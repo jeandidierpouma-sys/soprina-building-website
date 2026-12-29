@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 
@@ -14,6 +14,8 @@ const NAV_LABELS = {
   en: { prev: "Previous project", next: "Next project" },
 } as const;
 
+const FILTER_ALL_LABEL = { fr: "Tous les projets", en: "All projects" } as const;
+
 const AUTOPLAY_INTERVAL_MS = 4000;
 
 // Grille de projets réutilisée par la page /realisations et par l'aperçu
@@ -23,31 +25,22 @@ const AUTOPLAY_INTERVAL_MS = 4000;
 // `variant` choisit la mise en page :
 // - "grid" (défaut, page /realisations) : grille classique 2 colonnes,
 //   pensée pour parcourir l'ensemble de la galerie sans interaction.
+//   Filtres par catégorie ajoutés le 2026-12-29 (inspirés de la section
+//   "Made with love" d'un template générique fourni par DESH — repris
+//   uniquement pour la DISPOSITION : onglets de filtre au-dessus d'une
+//   grille de projets. Couleurs du template ignorées, remplacées par la
+//   palette SOPRINA navy/doré. Les catégories viennent des projets déjà
+//   présents dans content.ts/content.en.ts, aucune catégorie inventée).
 // - "carousel" (aperçu page d'accueil) : bande défilante horizontalement
 //   avec scroll-snap (swipe tactile + flèches), chaque carte étant un
 //   élément de largeur fixe. Composant client (useRef pour piloter le
 //   défilement) — nécessaire uniquement pour cette variante, mais le
 //   composant reste client dans son ensemble pour partager le même code.
+//   Les filtres ne s'appliquent pas ici (aperçu condensé à 4 projets).
 //
-// Auto-défilement + carte centrale agrandie — ajouté le 2026-12-29 à la
-// demande de DESH ("défiler de la droite vers la gauche", "la photo au
-// centre... plus grande que les autres", "défilent automatiquement").
-// Uniquement sur variant="carousel" (seul endroit du site où ce composant
-// est utilisé en carrousel — l'aperçu accueil). Deux mécanismes
-// indépendants :
-// 1. `centerIndex` recalculé à CHAQUE scroll (manuel ou automatique) en
-//    comparant le centre géométrique de chaque carte à celui du conteneur
-//    visible — fonctionne quelle que soit l'origine du scroll (swipe,
-//    flèches, ou auto-avance), et quel que soit le nombre de cartes
-//    visibles selon la largeur d'écran.
-// 2. Auto-avance toutes les 4s (même sens que la flèche "suivant" — le
-//    contenu se déplace donc visuellement de la droite vers la gauche),
-//    boucle au début une fois la fin atteinte (carrousel infini avec
-//    seulement 4 projets). Pause au survol/focus (les flèches restent
-//    utilisables manuellement) et désactivée si "mouvement réduit" est
-//    demandé (cohérent avec le hero et le reste du site) — reste alors un
-//    simple carrousel manuel, comportement identique à avant cette
-//    modification.
+// Auto-défilement + carte centrale agrandie (variant="carousel" uniquement,
+// ajouté le 2026-12-29) : voir le commit précédent pour le détail —
+// inchangé par cet ajout de filtres.
 // Statut : IMPLEMENTED.
 export function RealisationsGrid({
   limit,
@@ -62,10 +55,21 @@ export function RealisationsGrid({
   const items = limit ? all.slice(0, limit) : all;
   const scrollerRef = useRef<HTMLDivElement>(null);
   const labels = NAV_LABELS[locale];
+  const allLabel = FILTER_ALL_LABEL[locale];
   const shouldReduceMotion = useReducedMotion();
 
   const [centerIndex, setCenterIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<string>(allLabel);
+
+  const categories = useMemo(
+    () => Array.from(new Set(items.map((p) => p.category))),
+    [items]
+  );
+  const filteredItems = useMemo(() => {
+    if (variant !== "grid" || activeCategory === allLabel) return items;
+    return items.filter((p) => p.category === activeCategory);
+  }, [variant, items, activeCategory, allLabel]);
 
   const recomputeCenter = useCallback(() => {
     const el = scrollerRef.current;
@@ -224,12 +228,36 @@ export function RealisationsGrid({
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
-      {items.map((p, i) => (
-        <Reveal key={p.slug} delay={Math.min(i * 0.08, 0.3)} amount={0.2}>
-          {card(p, i)}
-        </Reveal>
-      ))}
+    <div>
+      {categories.length > 1 && (
+        <div className="mb-10 flex flex-wrap gap-2">
+          {[allLabel, ...categories].map((cat) => {
+            const isActive = cat === activeCategory;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                aria-pressed={isActive}
+                className={`focus-ring rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                  isActive
+                    ? "border-sb-navy bg-sb-navy text-white"
+                    : "border-sb-grayline bg-white text-sb-navy hover:border-sb-gold hover:text-sb-gold"
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      <div className="grid gap-6 lg:grid-cols-2">
+        {filteredItems.map((p, i) => (
+          <Reveal key={p.slug} delay={Math.min(i * 0.08, 0.3)} amount={0.2}>
+            {card(p, i)}
+          </Reveal>
+        ))}
+      </div>
     </div>
   );
 }

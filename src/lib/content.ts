@@ -111,6 +111,34 @@ export const REALISATIONS = [
     beforeImg: undefined as string | undefined,
     afterImg: undefined as string | undefined,
   },
+  // 2 nouvelles entrées ajoutées le 2026-12-29 : photos réelles de chantier
+  // fournies directement par DESH (confirmées comme appartenant à SOPRINA
+  // BUILDING). Ajoutées en fin de liste pour ne pas changer les 4 projets
+  // déjà affichés sur l'aperçu accueil (limit=4) — elles n'apparaissent donc
+  // que sur la page complète /realisations, avec les nouveaux filtres par
+  // catégorie.
+  {
+    slug: "chantier-structure-metallique",
+    title: "Chantier — structure métallique",
+    category: "Construction & Génie Civil",
+    img: "/images/p19_chantier_structure.jpg",
+    gallery: undefined as string[] | undefined,
+    video: undefined as string | undefined,
+    videoUrl: undefined as string | undefined,
+    beforeImg: undefined as string | undefined,
+    afterImg: undefined as string | undefined,
+  },
+  {
+    slug: "chantier-gros-oeuvre",
+    title: "Chantier — gros œuvre",
+    category: "Construction & Génie Civil",
+    img: "/images/p20_chantier_batiment.jpg",
+    gallery: undefined as string[] | undefined,
+    video: undefined as string | undefined,
+    videoUrl: undefined as string | undefined,
+    beforeImg: undefined as string | undefined,
+    afterImg: undefined as string | undefined,
+  },
 ] as const;
 
 export const DOMAINS = [
