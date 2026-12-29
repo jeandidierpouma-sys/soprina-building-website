@@ -74,7 +74,7 @@ function MediaItemView({
   if (item.kind === "video") {
     return (
       <video
-        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         poster={poster}
         controls
         preload="none"
@@ -104,7 +104,7 @@ function MediaItemView({
             src={poster}
             alt={alt}
             fill
-            className="object-contain transition-transform duration-300 group-hover:scale-105"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
           <span className="absolute inset-0 flex items-center justify-center bg-sb-navy/20 transition-colors group-hover/play:bg-sb-navy/35">
             <span className="flex size-16 items-center justify-center rounded-full bg-white/95 shadow-lg transition-transform group-hover/play:scale-110">
@@ -130,7 +130,7 @@ function MediaItemView({
       src={item.src}
       alt={alt}
       fill
-      className="object-contain transition-transform duration-300 group-hover:scale-105"
+      className="object-cover transition-transform duration-300 group-hover:scale-105"
     />
   );
 }

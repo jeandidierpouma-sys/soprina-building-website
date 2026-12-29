@@ -6,6 +6,8 @@ import {
   HeartHandshake,
 } from "lucide-react";
 
+import Image from "next/image";
+
 import { WHY_US, ENGAGEMENTS } from "@/lib/content";
 import { WHY_US_EN, ENGAGEMENTS_EN } from "@/lib/content.en";
 import { Reveal } from "@/components/motion/reveal";
@@ -13,8 +15,16 @@ import { Reveal } from "@/components/motion/reveal";
 const ICONS = [Award, Layers, ShieldCheck, Clock, HeartHandshake];
 
 const TEXT = {
-  fr: { why: "Pourquoi choisir SOPRINA BUILDING ?", engagements: "Nos engagements" },
-  en: { why: "Why choose SOPRINA BUILDING?", engagements: "Our commitments" },
+  fr: {
+    why: "Pourquoi choisir SOPRINA BUILDING ?",
+    engagements: "Nos engagements",
+    photoAlt: "Ingénieure SOPRINA BUILDING sur un chantier",
+  },
+  en: {
+    why: "Why choose SOPRINA BUILDING?",
+    engagements: "Our commitments",
+    photoAlt: "SOPRINA BUILDING engineer on a construction site",
+  },
 } as const;
 
 export function WhyUs({ locale = "fr" }: { locale?: "fr" | "en" }) {
@@ -62,6 +72,19 @@ export function WhyUs({ locale = "fr" }: { locale?: "fr" | "en" }) {
               </Reveal>
             ))}
           </div>
+
+          {/* Photo ajoutée le 2026-12-29 (demande explicite de DESH) dans
+              l'espace resté vide sous la grille "Nos engagements". */}
+          <Reveal delay={0.32} amount={0.4}>
+            <div className="relative mt-5 aspect-video w-full overflow-hidden rounded-2xl shadow-md">
+              <Image
+                src="/images/p22_ingenieure_tablette.jpg"
+                alt={t.photoAlt}
+                fill
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
         </Reveal>
       </div>
     </section>

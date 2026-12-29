@@ -147,9 +147,10 @@ export function RealisationsGrid({
             : "scale-100 border-sb-grayline"
         }`}
       >
-        {/* object-contain + fond neutre : média(s) affiché(s) en entier,
-            sans recadrage, quel que soit le ratio d'origine (bien plus
-            large que haut sur ces 4 photos HD). RealisationMedia assemble
+        {/* object-cover : la photo remplit tout l'espace réservé
+            (aspect-[12/5]), recadrée si besoin plutôt que montrée en
+            entier avec des bandes neutres (changement du 2026-12-29,
+            demande explicite de DESH). RealisationMedia assemble
             photo principale + galerie + vidéo en une bande défilante
             horizontalement dès qu'il y a plus d'un média (voir
             content.ts) — avec un seul média, rendu identique à avant. */}
