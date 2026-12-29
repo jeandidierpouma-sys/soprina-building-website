@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
@@ -41,9 +42,44 @@ const TEXT = {
   },
 } as const;
 
+// Défilement de photos en fond du hero — ajouté le 2026-12-29 à la demande
+// explicite de DESH ("fais défiler plusieurs photos en fond"). Toutes ces
+// photos sont déjà réelles et déjà utilisées ailleurs sur le site (aucune
+// image inventée ni stock) : la tour vitrée qui servait jusqu'ici de seule
+// image de fond, + les photos réelles de chantier déjà associées à chaque
+// domaine d'expertise dans DOMAINS (src/lib/content.ts), visibles sur
+// /domaines. `alt=""` sur toutes : purement décoratif (le titre et le texte
+// du hero portent déjà l'information), et évite qu'un lecteur d'écran
+// réannonce un texte différent à chaque changement d'image — cohérent avec
+// le fond de PageHero (page-hero.tsx) qui utilise déjà `alt=""`.
+// Statut : IMPLEMENTED.
+const BACKGROUND_PHOTOS = [
+  "/images/p1_hero_top.jpg",
+  "/images/p5_photo_clean.jpg",
+  "/images/p7_photos.jpg",
+  "/images/p8_photos.jpg",
+  "/images/p9_hero.jpg",
+  "/images/p6_photos.jpg",
+  "/images/p10_photo.jpg",
+] as const;
+
+const SLIDE_DURATION_MS = 6000;
+
 export function Hero({ locale = "fr" }: { locale?: "fr" | "en" }) {
   const shouldReduceMotion = useReducedMotion();
   const t = TEXT[locale];
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    // Respect de "mouvement réduit" : pas de défilement automatique, une
+    // seule image fixe (la première) — même logique que l'ancien effet de
+    // zoom, déjà désactivé dans ce cas avant cette modification.
+    if (shouldReduceMotion) return;
+    const id = setInterval(() => {
+      setActiveIndex((i) => (i + 1) % BACKGROUND_PHOTOS.length);
+    }, SLIDE_DURATION_MS);
+    return () => clearInterval(id);
+  }, [shouldReduceMotion]);
 
   const container: Variants = {
     hidden: {},
@@ -64,23 +100,25 @@ export function Hero({ locale = "fr" }: { locale?: "fr" | "en" }) {
 
   return (
     <section className="relative isolate flex min-h-[92vh] items-center overflow-hidden bg-sb-navy-deep">
-      <motion.div
-        className="absolute inset-0"
-        animate={shouldReduceMotion ? undefined : { scale: [1, 1.07, 1] }}
-        transition={
-          shouldReduceMotion
-            ? undefined
-            : { duration: 24, repeat: Infinity, ease: "easeInOut" }
-        }
-      >
-        <Image
-          src="/images/p1_hero_top.jpg"
-          alt="Tour vitrée — SOPRINA BUILDING"
-          fill
-          priority
-          className="object-cover object-top opacity-70"
-        />
-      </motion.div>
+      <div className="absolute inset-0">
+        {BACKGROUND_PHOTOS.map((src, i) => (
+          <motion.div
+            key={src}
+            className="absolute inset-0"
+            initial={false}
+            animate={{ opacity: i === activeIndex ? 1 : 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 1.2, ease: "easeInOut" }}
+          >
+            <Image
+              src={src}
+              alt=""
+              fill
+              priority={i === 0}
+              className="object-cover object-top opacity-70"
+            />
+          </motion.div>
+        ))}
+      </div>
       <div className="absolute inset-0 bg-gradient-to-b from-sb-navy-deep/40 via-sb-navy-deep/70 to-sb-navy-deep" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(240,178,62,0.15),transparent_45%)]" />
 
